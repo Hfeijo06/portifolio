@@ -27,11 +27,12 @@ const projects: Project[] = [
     github: "https://github.com/Hfeijo06/Reviews-Project",
   },
   {
-    title: "Portfólio Pessoal",
+    title: "Cine-Busca",
     description:
-      "Este site: um portfólio one-page com dark mode, animações fluidas e foco em performance e SEO, renderizado estaticamente com Next.js.",
-    techs: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
-    github: "https://github.com/Hfeijo06/portifolio",
+      "Aplicação web para pesquisa e descoberta de filmes, com busca por título, exibição de detalhes e informações atualizadas a partir de uma API de filmes.",
+    techs: ["React", "Next.js", "Tailwind CSS"],
+    github: "https://github.com/Hfeijo06/cine-busca",
+    demo: "https://cine-busca-gamma.vercel.app",
   },
   {
     title: "Music Player",
