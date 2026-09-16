@@ -27,7 +27,7 @@ export default function Icon({ id }: { id: string }) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#ffffff",
+          background: "transparent",
         }}
       >
         <div
@@ -36,10 +36,10 @@ export default function Icon({ id }: { id: string }) {
             fontSize: size * 0.72,
             fontWeight: 700,
             fontFamily: "monospace",
-            color: "#09090b",
+            color: "#ffffff",
           }}
         >
-          h<span style={{ color: "#059669" }}>.</span>f
+          h<span style={{ color: "#34d399" }}>.</span>f
         </div>
       </div>
     ),
