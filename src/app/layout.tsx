@@ -2,7 +2,7 @@ import "./globals.css";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { ThemeProvider } from "next-themes";
-import { MotionConfig } from "framer-motion";
+import MotionProvider from "./components/MotionProvider";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -46,9 +46,9 @@ export default function RootLayout({
           defaultTheme="dark"
           enableSystem={false}
         >
-          <MotionConfig reducedMotion="user">
+          <MotionProvider>
             <main className="min-h-screen">{children}</main>
-          </MotionConfig>
+          </MotionProvider>
         </ThemeProvider>
       </body>
     </html>
