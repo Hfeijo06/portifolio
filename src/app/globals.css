@@ -1,10 +1,15 @@
 @import "tailwindcss";
 
 html {
+  overflow-x: hidden;
   overflow-y: scroll;
   scroll-behavior: smooth;
   scrollbar-width: thin;
   scrollbar-color: var(--color-background-accent) transparent;
+}
+
+body {
+  overflow-x: hidden;
 }
 
 html::-webkit-scrollbar {

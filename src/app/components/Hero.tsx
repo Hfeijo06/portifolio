@@ -38,7 +38,7 @@ export const Hero = () => {
           Olá, eu sou <span className="text-brand-primary">Henrique</span>
         </motion.h1>
 
-        <div className="h-12 mb-10">
+        <div className="min-h-14 sm:h-12 mb-10 px-2">
           <AnimatedTitles />
         </div>
 
@@ -97,7 +97,7 @@ const AnimatedTitles = () => {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
           transition={{ duration: 0.5, ease: "easeInOut" }}
-          className="text-xl md:text-2xl text-text-secondary font-light"
+          className="text-base sm:text-xl md:text-2xl text-text-secondary font-light"
         >
           {titles[index]}
         </motion.p>

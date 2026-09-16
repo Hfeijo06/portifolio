@@ -41,16 +41,21 @@ export const Contact = () => {
         </div>
 
         <div className="py-10 border-y border-border/30 group">
-          <a 
+          <a
             href="mailto:henriquefeijo06@gmail.com"
-            className="text-2xl md:text-5xl font-medium text-text-primary hover:text-brand-primary transition-all duration-500 flex items-center justify-between"
+            className="font-medium text-text-primary hover:text-brand-primary transition-all duration-500 flex items-center justify-between gap-4"
           >
-            henriquefeijo06@gmail.com
+            <span className="text-lg sm:text-3xl md:text-5xl break-all">
+              henriquefeijo06@gmail.com
+            </span>
             <motion.div
               whileHover={{ rotate: 45 }}
-              className="text-brand-primary transition-transform duration-300"
+              className="text-brand-primary transition-transform duration-300 shrink-0"
             >
-              <ArrowUpRight size={48} strokeWidth={1} />
+              <ArrowUpRight
+                strokeWidth={1}
+                className="w-7 h-7 sm:w-10 sm:h-10 md:w-12 md:h-12"
+              />
             </motion.div>
           </a>
         </div>

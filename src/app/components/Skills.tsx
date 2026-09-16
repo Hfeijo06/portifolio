@@ -26,7 +26,7 @@ const skills = [
 export const Skills = () => {
   return (
     <section
-      className="relative flex items-center justify-center min-h-screen py-24 px-6 bg-background-primary"
+      className="relative flex items-center justify-center min-h-screen py-24 px-6 bg-background-primary overflow-hidden"
       id="skills"
     >
       <div className="w-full max-w-5xl mx-auto relative z-10">
