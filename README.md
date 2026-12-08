@@ -9,6 +9,7 @@ Portfólio pessoal one-page, com dark mode, animações fluidas e foco em perfor
 - **Scrollspy** na navegação — a seção ativa é destacada conforme o scroll
 - **Splash screen** animada que não bloqueia a indexação do conteúdo
 - **SEO**: metadata completa com OpenGraph e Twitter card, página pré-renderizada como estática
+- **Bilíngue (PT/EN)** com botão de troca de idioma e preferência salva no navegador
 - **Responsivo**, com menu mobile e layout adaptado para todas as telas
 - Botão de **download do CV** na navegação
 
