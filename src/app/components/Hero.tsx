@@ -4,14 +4,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { smoothScrollTo } from "../lib/smooth-scroll";
-
-const titles = [
-  "Desenvolvedor Front-End",
-  "Entusiasta de UI/UX",
-  "Criador de Experiências Web",
-];
+import { useLanguage } from "../lib/i18n";
 
 export const Hero = () => {
+  const { t } = useLanguage();
+
   return (
     <section
       className="relative min-h-screen flex items-center justify-center px-6 text-center bg-background-primary overflow-hidden"
@@ -26,7 +23,7 @@ export const Hero = () => {
           transition={{ duration: 1 }}
           className="text-brand-primary font-mono text-sm tracking-widest uppercase mb-4 block"
         >
-          Disponível para novos projetos
+          {t.hero.available}
         </motion.span>
 
         <motion.h1
@@ -35,11 +32,12 @@ export const Hero = () => {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="text-4xl md:text-7xl font-bold mb-6 text-text-heading tracking-tight"
         >
-          Olá, eu sou <span className="text-brand-primary">Henrique</span>
+          {t.hero.hello}
+          <span className="text-brand-primary">Henrique</span>
         </motion.h1>
 
         <div className="min-h-14 sm:h-12 mb-10 px-2">
-          <AnimatedTitles />
+          <AnimatedTitles titles={t.hero.titles} />
         </div>
 
         <motion.div
@@ -53,7 +51,9 @@ export const Hero = () => {
             onClick={(e) => smoothScrollTo(e, "#projects")}
             className="group relative px-8 py-4 bg-brand-primary text-background-primary font-medium rounded-full overflow-hidden transition-all duration-300 hover:scale-102 active:scale-95"
           >
-            <span className="relative z-10 text-white">Veja meus projetos</span>
+            <span className="relative z-10 text-white">
+              {t.hero.seeProjects}
+            </span>
             <div className="absolute inset-0 bg-brand-secondary/35 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-400" />
           </Link>
 
@@ -62,12 +62,12 @@ export const Hero = () => {
             onClick={(e) => smoothScrollTo(e, "#contact")}
             className="px-8 py-4 border border-border text-text-primary font-medium rounded-full hover:bg-background-secondary transition-all duration-300 active:scale-95"
           >
-            Entre em contato
+            {t.hero.contactMe}
           </Link>
         </motion.div>
       </div>
 
-      <motion.div 
+      <motion.div
         animate={{ y: [0, 10, 0] }}
         transition={{ repeat: Infinity, duration: 2 }}
         className="absolute bottom-10 left-1/2 -translate-x-1/2 text-text-secondary/30"
@@ -78,7 +78,7 @@ export const Hero = () => {
   );
 };
 
-const AnimatedTitles = () => {
+const AnimatedTitles = ({ titles }: { titles: string[] }) => {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -86,13 +86,13 @@ const AnimatedTitles = () => {
       setIndex((prev) => (prev + 1) % titles.length);
     }, 3000);
     return () => clearInterval(interval);
-  }, []);
+  }, [titles.length]);
 
   return (
     <div className="relative overflow-hidden h-full">
       <AnimatePresence mode="wait">
         <motion.p
-          key={index}
+          key={`${titles[0]}-${index}`}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}

@@ -2,16 +2,22 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { useLanguage } from "../lib/i18n";
+
+const technologies = [
+  "React",
+  "TypeScript",
+  "Next.js",
+  "Tailwind CSS",
+  "Node.js",
+  "PHP",
+  "MySQL",
+  "Framer Motion",
+  "Zeev (low-code)",
+];
 
 export const About = () => {
-  const technologies = [
-    "React",
-    "TypeScript",
-    "Next.js",
-    "Tailwind CSS",
-    "Framer Motion",
-    "Node.js",
-  ];
+  const { t } = useLanguage();
 
   return (
     <section
@@ -35,17 +41,17 @@ export const About = () => {
           >
             <div className="relative group">
               <div className="absolute -bottom-4 -right-4 w-full h-full border-2 border-brand-primary/30 rounded-2xl transition-all duration-500 group-hover:-bottom-2 group-hover:-right-2" />
-              
+
               <div className="relative w-72 h-72 md:w-80 md:h-96 overflow-hidden rounded-2xl bg-background-secondary border border-border">
                 <Image
-                  src="/me.jpg" 
-                  alt="Henrique Feijó"
+                  src="/me.jpg"
+                  alt={t.about.photoAlt}
                   fill
+                  sizes="(min-width: 768px) 320px, 288px"
                   className="object-cover transition-all duration-700 scale-105 group-hover:scale-100"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-background-primary/40 to-transparent" />
               </div>
-
             </div>
           </motion.div>
 
@@ -59,7 +65,9 @@ export const About = () => {
                 className="flex items-center gap-2"
               >
                 <div className="w-8 h-[1px] bg-brand-primary" />
-                <span className="text-brand-primary font-mono text-sm tracking-widest uppercase">01. Sobre mim</span>
+                <span className="text-brand-primary font-mono text-sm tracking-widest uppercase">
+                  {t.about.label}
+                </span>
               </motion.div>
 
               <motion.h2
@@ -69,7 +77,8 @@ export const About = () => {
                 transition={{ delay: 0.2, duration: 0.6 }}
                 viewport={{ once: true }}
               >
-                Transformando código em <span className="text-brand-primary">arte digital.</span>
+                {t.about.titleA}
+                <span className="text-brand-primary">{t.about.titleB}</span>
               </motion.h2>
             </div>
 
@@ -81,12 +90,13 @@ export const About = () => {
               viewport={{ once: true }}
             >
               <p>
-                Olá! Sou o Henrique, um desenvolvedor focado no ecossistema <span className="text-text-heading font-medium">React & Next.js</span>. 
-                Minha jornada é movida pela curiosidade de como as coisas funcionam sob o capô e pela paixão de criar interfaces que não apenas funcionam, mas encantam.
+                {t.about.p1a}
+                <span className="text-text-heading font-medium">
+                  {t.about.p1b}
+                </span>
+                {t.about.p1c}
               </p>
-              <p>
-                Acredito que um bom front-end é a ponte invisível entre a lógica complexa e a experiência humana. Por isso, foco em performance, acessibilidade e, claro, um design impecável.
-              </p>
+              <p>{t.about.p2}</p>
             </motion.div>
 
             <motion.div
@@ -97,10 +107,10 @@ export const About = () => {
               viewport={{ once: true }}
             >
               <p className="text-xs text-text-secondary uppercase tracking-[0.2em] mb-6 font-semibold">
-                Meu Arsenal Tecnológico
+                {t.about.arsenal}
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                {technologies.map((tech, index) => (
+                {technologies.map((tech) => (
                   <motion.div
                     key={tech}
                     whileHover={{ x: 5 }}
@@ -115,10 +125,14 @@ export const About = () => {
           </div>
         </motion.div>
       </div>
-      
-      {/* Detalhe Decorativo de Fundo */}
-      <div className="absolute right-0 bottom-0 opacity-[0.03] pointer-events-none select-none">
-        <h1 className="text-[20rem] font-bold leading-none translate-y-20 translate-x-20">ABOUT</h1>
+
+      <div
+        aria-hidden="true"
+        className="absolute right-0 bottom-0 opacity-[0.03] pointer-events-none select-none"
+      >
+        <p className="text-[20rem] font-bold leading-none translate-y-20 translate-x-20">
+          ABOUT
+        </p>
       </div>
     </section>
   );

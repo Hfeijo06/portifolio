@@ -38,8 +38,8 @@ html::-webkit-scrollbar-track {
   --color-text-heading: #09090b;          /* Zinc 950: Contraste total */
   
   /* A Cor de Destaque: Emerald/Cyan (Vibrante e Tech) */
-  --color-brand-primary: #059669;         /* Emerald 600: Cor de "sucesso" e código */
-  --color-brand-secondary: #047857;       
+  --color-brand-primary: #047857;         /* Emerald 700: contraste AA sobre branco */
+  --color-brand-secondary: #065f46;
   
   --color-border: #e4e4e7;                /* Zinc 200 */
   

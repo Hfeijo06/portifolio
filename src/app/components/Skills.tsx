@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { Workflow } from "lucide-react";
 import {
   FaHtml5,
   FaCss3Alt,
@@ -8,8 +9,15 @@ import {
   FaReact,
   FaNode,
   FaGithub,
+  FaPhp,
 } from "react-icons/fa";
-import { SiTailwindcss, SiNextdotjs, SiTypescript } from "react-icons/si";
+import {
+  SiTailwindcss,
+  SiNextdotjs,
+  SiTypescript,
+  SiMysql,
+} from "react-icons/si";
+import { useLanguage } from "../lib/i18n";
 
 const skills = [
   { icon: <FaHtml5 size={32} />, name: "HTML5" },
@@ -20,10 +28,15 @@ const skills = [
   { icon: <SiNextdotjs size={32} />, name: "Next.js" },
   { icon: <SiTailwindcss size={32} />, name: "Tailwind" },
   { icon: <FaNode size={32} />, name: "Node.js" },
+  { icon: <FaPhp size={32} />, name: "PHP" },
+  { icon: <SiMysql size={32} />, name: "MySQL" },
+  { icon: <Workflow size={32} strokeWidth={1.5} />, name: "Zeev (low-code)" },
   { icon: <FaGithub size={32} />, name: "GitHub" },
 ];
 
 export const Skills = () => {
+  const { t } = useLanguage();
+
   return (
     <section
       className="relative flex items-center justify-center min-h-screen py-24 px-6 bg-background-primary overflow-hidden"
@@ -39,10 +52,12 @@ export const Skills = () => {
             className="flex items-center gap-2"
           >
             <div className="w-8 h-[1px] bg-brand-primary" />
-            <span className="text-brand-primary font-mono text-sm tracking-widest uppercase">02. Arsenal</span>
+            <span className="text-brand-primary font-mono text-sm tracking-widest uppercase">
+              {t.skills.label}
+            </span>
             <div className="w-8 h-[1px] bg-brand-primary" />
           </motion.div>
-          
+
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -50,14 +65,15 @@ export const Skills = () => {
             viewport={{ once: true }}
             className="text-4xl md:text-5xl font-bold text-center text-text-heading tracking-tight"
           >
-            Tecnologias e <span className="text-brand-primary">Ferramentas</span>
+            {t.skills.titleA}
+            <span className="text-brand-primary">{t.skills.titleB}</span>
           </motion.h2>
           <p className="text-text-secondary max-w-md text-center font-light">
-            Construindo o futuro da web com as melhores práticas e as ferramentas mais modernas do mercado.
+            {t.skills.subtitle}
           </p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
           {skills.map((skill, i) => (
             <motion.div
               key={skill.name}
@@ -68,13 +84,12 @@ export const Skills = () => {
               whileHover={{ y: -5 }}
               className="group relative p-8 rounded-2xl bg-background-secondary/50 border border-border/50 flex flex-col items-center justify-center transition-all duration-300 hover:border-brand-primary hover:bg-background-secondary shadow-sm"
             >
-
               <div className="absolute inset-0 bg-brand-primary/5 opacity-0 group-hover:opacity-100 rounded-2xl transition-opacity duration-300" />
-              
+
               <div className="relative text-text-secondary group-hover:text-brand-primary transition-colors duration-300 mb-4">
                 {skill.icon}
               </div>
-              
+
               <p className="relative text-xs font-mono tracking-wider uppercase text-text-secondary group-hover:text-text-primary transition-colors duration-300 text-center">
                 {skill.name}
               </p>
@@ -85,8 +100,11 @@ export const Skills = () => {
         </div>
       </div>
 
-      <div className="absolute left-0 top-1/2 -translate-y-1/2 opacity-[0.02] pointer-events-none select-none">
-        <h1 className="text-[15rem] font-bold leading-none -rotate-90">SKILLS</h1>
+      <div
+        aria-hidden="true"
+        className="absolute left-0 top-1/2 -translate-y-1/2 opacity-[0.02] pointer-events-none select-none"
+      >
+        <p className="text-[15rem] font-bold leading-none -rotate-90">SKILLS</p>
       </div>
     </section>
   );
