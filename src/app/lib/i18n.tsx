@@ -29,10 +29,10 @@ const pt = {
     langShort: "EN",
   },
   hero: {
-    available: "Disponível para novos projetos",
+    available: "Disponível para estágio",
     hello: "Olá, eu sou ",
     titles: [
-      "Desenvolvedor Full-Stack",
+      "Desenvolvedor Full-Stack em formação",
       "Do back-end ao front-end",
       "Criador de Experiências Web",
     ],
@@ -156,10 +156,10 @@ const en: Dict = {
     langShort: "PT",
   },
   hero: {
-    available: "Available for new projects",
+    available: "Available for internships",
     hello: "Hi, I'm ",
     titles: [
-      "Full-Stack Developer",
+      "Full-Stack Developer in training",
       "From back-end to front-end",
       "Web Experience Builder",
     ],
